@@ -2,7 +2,7 @@
 # 🧮 Machine Learning & Deep Learning — From Scratch
 
 A collection of my Machine Learning implementations and mathematical foundations, focused on understanding **how algorithms work internally**, rather than simply using libraries.
-
+ 
 I explore concepts through mathematical derivations, handwritten problem-solving, Python implementations, and numerical verification, progressing towards practical Machine Learning Engineering.
 
 ## 🎯 Objective
