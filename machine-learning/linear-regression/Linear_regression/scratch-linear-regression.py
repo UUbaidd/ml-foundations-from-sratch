@@ -1,5 +1,8 @@
 import numpy as np
 import matplotlib.pyplot as plt
+import time
+from functools import wraps
+
 # X = np.array([1,2,3,4,5])
 # experience, project completed
 X = np.array([[1,2,3,4],[2,3,5,6]]) #features as row
@@ -21,6 +24,18 @@ b = 0
 lr= 0.01
 epochs= 1000
 #prediction function
+
+def timed(func):
+    @wraps(func)
+    def wrapper(*args,**kwargs):
+        start_time = time.perf_counter()
+        result = func(*args,**kwargs)
+        end_time = time.perf_counter()
+        total_time = end_time - start_time
+        print(f"{func.__name__} execution time is  {total_time} ")
+        return result
+    return wrapper
+
 def prediction(features,w,b,):
 
     predict_value = np.dot(features,w) + b
@@ -52,7 +67,7 @@ def mse_loss(result,y):
     M_S_E = np.mean(squre)
     return  M_S_E
     
-
+@timed
 def train(X, y, w, b, lr, epochs):
     loss_history = []
     for epoch in range(epochs):
