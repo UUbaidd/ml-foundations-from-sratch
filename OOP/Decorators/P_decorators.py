@@ -1,5 +1,7 @@
 #A higher-order function is a function that accepts another function as an argument or returns a function.
 #A decorator typically contains an inner function called a wrapper
+import time
+from functools import wraps
 def greet():
     print("Hello")
 
@@ -10,11 +12,7 @@ def decorator(func):
         print("Wrapper Ends Here")
         
     return wrapper
-
 decorated_greet = decorator(greet)
-
-import time
-from functools import wraps
 
 def timed(func):
     @wraps(func)
@@ -27,7 +25,6 @@ def timed(func):
         print(f"{func.__name__} execution time is {Elapsed_time:.4f} ")
         return result
     return wrapper
-
 
 def log_call(func):
     @wraps(func)
