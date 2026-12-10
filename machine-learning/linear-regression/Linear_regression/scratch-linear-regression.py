@@ -36,7 +36,7 @@ def timed(func):
         return result
     return wrapper
 
-def prediction(features,w,b,):
+def prediction(features,w,b):
 
     predict_value = np.dot(features,w) + b
     return predict_value
@@ -56,6 +56,8 @@ def update_weights(w,b,lr,gradient_w, gradient_b):
     w_update = w - lr*(gradient_w)
     b_update = b-lr*(gradient_b)
     return w_update, b_update
+
+
 
 
 def mse_loss(result,y):
@@ -97,3 +99,38 @@ print(f"Epoch value is {epochs}, so len of history should be same, {len(loss_his
 plt.plot(loss_history)
 plt.show()
 
+
+def gradient_confirmation(X,y , w,b, gradient):
+    h = 0.01
+    w_plus = w.copy()
+    w_minus = w.copy()
+
+    # w_plus[1][0] += h
+    for i in range(len(w)):
+        for j in range(len(w[0])):
+            w_plus = w.copy()
+            w_minus = w.copy()
+            w_plus[i][j] += h
+            w_minus[i][j] -= h
+            
+
+    # w_minus[1][0] -= h
+            pr_value = prediction(X,w_plus,b)
+            pr_value_2 = prediction(X,w_minus,b)
+   
+            G_loss = (mse_loss(pr_value,y) - (mse_loss(pr_value_2,y)))/(2*h)
+            final_value = G_loss - gradient[i][j]
+
+            print("Original weights:", w)
+            print("Increased weights:", w_plus)
+            print("Decreased weights:", w_minus)
+
+    return final_value
+w_grad, b_grad = calculate_gradient(X,y,predict_value)
+print(w_grad)
+differene = gradient_confirmation(X,y,w, b, w_grad)
+print(differene)
+
+assert abs(differene) < 1e-6 
+
+    
