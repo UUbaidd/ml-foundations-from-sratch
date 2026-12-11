@@ -6,8 +6,20 @@ from functools import wraps
 # X = np.array([1,2,3,4,5])
 # experience, project completed
 X = np.array([[1,2,3,4],[2,3,5,6]]) #features as row
+
 X = np.transpose(X) # To make features as col
+
+
 y = np.array([30,40,55,60]) #salary
+
+
+#feature scaling 
+x_min  = np.min(X, axis=0)
+x_max = np.max(X,axis=0)
+
+X_scalar =  (X - x_min)/(x_max-x_min) #vectorization 
+# print(X_scalar)
+
 
 print(f"Shape of X {X.shape}")
 print(f"Shape of Y {y.shape}")
@@ -22,7 +34,7 @@ w = np.zeros((X.shape[1],1))
 b = 0
 # lr= 0.1
 lr= 0.01
-epochs= 1000
+epochs= 100
 #prediction function
 
 def timed(func):
@@ -71,6 +83,7 @@ def mse_loss(result,y):
     
 @timed
 def train(X, y, w, b, lr, epochs):
+    
     loss_history = []
     for epoch in range(epochs):
 
@@ -133,4 +146,29 @@ print(differene)
 
 assert abs(differene) < 1e-6 
 
-    
+#####Testing Learning rate 
+learning_rate = [0.001, 0.01,0.1, 1.0]
+loss = dict()
+for learn in learning_rate:
+    w_new = np.zeros_like(w)
+    b_new = 0
+    training_w, training_b, loss_testing = train(X_scalar, y, w_new, b_new, learn, epochs)
+    #we test training with original X, then loss for 0.1 learning rate was so big and loss for 1.0 was inf, but
+    #with scaling now loss for 0.1 is 2.19 and 1.0 is finite, so actually scaling change magnitude of feature, which 
+    #change gradient  and allow learning rate so make manageable results. 
+    loss[learn] = loss_testing
+for rate, initial_final in loss.items():
+    print(f"Learning rate {rate} with initial loss {initial_final[0]} and final loss {initial_final[-1]}")
+    plt.plot(loss[rate])
+    plt.show()
+
+####Normal Equation 
+
+ones = np.ones((X.shape[0], 1))
+X_bais = np.concatenate((X, ones),axis=1)
+X_trans = X_bais.T
+Normal_eq = np.linalg.inv((X_trans @ X_bais) )@ X_trans @ y
+predict = X_bais @ Normal_eq
+print(mse_loss(predict,y))
+
+
