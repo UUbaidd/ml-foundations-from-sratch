@@ -17,6 +17,16 @@ print(f"Shape of Y {y.shape}")
 y = y.reshape(-1,1)
 print(f"After reshpae, shape of X {X.shape}")
 
+
+#sigmoid function testing
+def sigmoid_fun(z):
+    sigmoid_ = 1/ (1+(np.exp(-z)))
+    return sigmoid_
+
+# print(sigmoid_fun(0))
+# print(sigmoid_fun(5))
+# print(sigmoid_fun(-5))
+
 #parameter initilaisation 
 w = np.zeros((X.shape[1],1))
 b = 0
@@ -134,3 +144,36 @@ print(differene)
 assert abs(differene) < 1e-6 
 
     
+
+
+y_ = np.array([1, 0, 1,0])
+p = np.array([0.9, 0.2, 0.8,1.1])
+y_  = np.reshape(y_,(y_.shape[0],1))
+p = np.reshape(p,(p.shape[0],1))
+w_logistic = np.zeros_like(w)
+b_logistic = 0
+
+def binary_cross_entropy(y,p):
+    BCE = -np.mean(y*(np.log(p)) + (1-y)*(np.log((1-p))))
+    return BCE
+
+
+def logistci_gradient_Confirmation(y_,w,b):
+    h = 0.001
+    w_plus = w.copy()
+    w_minus = w.copy()
+    w_plus[0][0] += h
+    w_minus[0][0] -= h
+    z_plus = prediction(X,w_plus,b)
+    z_minus = prediction(X,w_minus,b)
+    sigmoid_1 = sigmoid_fun(z_plus)
+    sigmoid_2 = sigmoid_fun(z_minus)
+    print("Sigmoid plus:", sigmoid_1)
+    print("Sigmoid minus:", sigmoid_2)
+    BCE_1 = binary_cross_entropy(y_,sigmoid_1)
+    BCE_2 = binary_cross_entropy(y_,sigmoid_2)
+    return BCE_1, BCE_2
+
+print(logistci_gradient_Confirmation(y_,w_logistic,b_logistic))
+
+

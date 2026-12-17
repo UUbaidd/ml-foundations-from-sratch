@@ -1,67 +1,149 @@
+# 📈 Machine Learning Algorithms — From Scratch
 
-# 📈 Linear Regression — From Scratch & Scikit-learn
+Implementing machine learning algorithms using Python and NumPy to understand their mathematical foundations, optimisation techniques, and internal mechanisms, followed by comparisons with Scikit-learn.
 
-Implementation of Linear Regression using Python and NumPy, followed by an implementation using Scikit-learn.
+## 📊 Implementation Progress
 
-The objective is to understand the mathematical foundations, optimisation process, and practical implementation of Linear Regression.
+| Algorithm | From Scratch | Scikit-learn |
+|---|---|---|
+| Linear Regression | ✅ Completed | ✅ Completed |
+| Logistic Regression | ✅ Completed | 🔜 Planned |
 
-## 1. Overview
+---
 
-Linear Regression is a supervised learning algorithm used to predict continuous numerical values by modelling a linear relationship between input features and a target variable.
+## 1. Linear Regression
 
-This project explores:
+A supervised learning algorithm used to predict continuous numerical values by modelling relationships between input features and a target variable.
 
-- Linear Regression with multiple input features
-- Prediction using matrix multiplication
+### From Scratch
+
+📄 [scratch-linear-regression.py](scratch-linear-regression.py)
+
+- Weight and bias initialisation
+- Matrix-based predictions
 - Mean Squared Error (MSE)
-- Gradient calculation using partial derivatives
-- Training and convergence
-- Implementation using Scikit-learn
-- Comparison between implementations
+- Analytical gradient calculation
+- Gradient descent optimisation
+- Numerical gradient checking
+- Learning-rate experiments
+- Feature scaling
+- Loss history visualisation
+- Normal equation comparison
 
-## 2. NumPy Implementation — From Scratch
+### Scikit-learn
 
-**File:** `scratch-linear-regression.py`
+📄 [scikit-learn-LR.py](scikit-learn-LR.py)
 
-The implementation includes:
+- Model fitting using LinearRegression
+- Extracting learned coefficients and intercept
+- Generating predictions
+- Evaluating Mean Squared Error
+- Comparing gradient descent with least-squares solutions
 
-1. Weight and bias initialisation
-2. Prediction function
-3. Mean Squared Error loss function
-4. Analytical gradient calculation
-5. Gradient Descent parameter updates
-6. Training loop with configurable learning rate and epochs
-7. Loss history tracking and visualisation
+---
 
-## 3. Scikit-learn Implementation
+## 2. Logistic Regression
 
-**File:** `sklearn_implementation.py`
+A supervised learning algorithm used for binary classification by estimating the probability of an observation belonging to a particular class.
 
-Linear Regression was implemented using Scikit-learn.
+### From Scratch
 
-Main operations:
+📄 [logistic_regression.py](logistic_regression.py)
 
-- `LinearRegression()` — Create the model
-- `model.fit(X, y)` — Fit the model
-- `model.coef_` — Retrieve learned weights
-- `model.intercept_` — Retrieve learned bias
-- `model.predict(X)` — Generate predictions
-- `mean_squared_error(y, y_pred)` — Evaluate predictions
+- Parameter initialisation
+- Sigmoid activation function
+- Numerically stable sigmoid implementation
+- Boolean masking and vectorisation
+- Binary Cross-Entropy (BCE)
+- Probability clipping
+- Analytical gradients
+- Gradient descent optimisation
+- Configurable classification threshold
+- Reusable prediction and probability functions
 
-Scikit-learn's LinearRegression uses a least-squares solver rather than the manually implemented Gradient Descent training loop.
+### Data Preprocessing
 
+- Synthetic dataset generation
+- Stratified 80/20 train-test split
+- Feature standardisation
+- Custom Preprocessor class
+- Zero-variance feature handling
+- Data leakage prevention
 
-## 7. Key Learnings
+### Learning Rate Comparison
 
-- Understanding Linear Regression mathematically and computationally
-- Deriving and applying gradients
-- Understanding the influence of learning rate and epochs
-- Working with multiple features and NumPy array shapes
-- Understanding model convergence
-- Comparing Gradient Descent with least-squares solvers
-- Using Scikit-learn for fitting, prediction, and evaluation
+Experiments conducted using 1,000 epochs with identical initial parameters.
 
-## 9. Technologies
+| Learning Rate | Initial BCE | Last Recorded BCE |
+|---|---:|---:|
+| 0.1 | 0.693147 | 0.381050 |
+| 0.01 | 0.693147 | 0.417059 |
+| 0.001 | 0.693147 | 0.602558 |
+
+### Model Evaluation
+
+Dataset: 200 synthetic observations with two input features.
+
+- Training samples: 160
+- Testing samples: 40
+- Learning rate: 0.1
+- Epochs: 1,000
+- Classification threshold: 0.5
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 85% |
+| Precision | 85% |
+| Recall | 85% |
+| F1-Score | 85% |
+
+### Confusion Matrix
+
+| Actual / Predicted | Class 0 | Class 1 |
+|---|---:|---:|
+| Class 0 | 17 | 3 |
+| Class 1 | 3 | 17 |
+
+These results represent a single synthetic dataset split and are intended for educational experimentation.
+
+---
+
+## 🧠 Key Learnings
+
+- Translating mathematical equations into vectorised NumPy implementations.
+- Understanding gradient descent and convergence behaviour.
+- Verifying analytical gradients numerically.
+- Understanding the influence of feature scaling.
+- Preventing numerical overflow and invalid logarithmic calculations.
+- Separating model training from inference.
+- Understanding classification evaluation metrics.
+- Applying reusable software engineering principles.
+
+## 🚀 How to Run
+
+Install the project dependencies from the repository root.
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Navigate to this folder and run the individual implementations.
+
+```bash
+python scratch-linear-regression.py
+python scikit-learn-LR.py
+python logistic_regression.py
+```
+
+## 🔜 Next Steps
+
+- Numerical gradient verification for Logistic Regression
+- Scikit-learn Logistic Regression implementation
+- Probability comparison between implementations
+- Cross-validation
+- Model selection and evaluation
+
+## 🛠️ Technologies
 
 - Python
 - NumPy
@@ -70,4 +152,4 @@ Scikit-learn's LinearRegression uses a least-squares solver rather than the manu
 
 ---
 
-This project is part of my ongoing [Machine Learning Foundations — From Scratch](https://github.com/UUbaidd/ml-foundations-from-sratch) repository.
+Part of my [Machine Learning Foundations — From Scratch](https://github.com/UUbaidd/ml-foundations-from-sratch) repository.
