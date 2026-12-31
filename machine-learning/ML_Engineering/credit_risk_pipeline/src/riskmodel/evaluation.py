@@ -1,13 +1,15 @@
 #Data evalution logic
 from sklearn.metrics import accuracy_score, f1_score, recall_score, precision_score
-import pytest
 import numpy as np
-def summerise_cv(result):
-    summary = {}
 
+
+
+def summerise_cv(result): 
+    summary = {}
     for key, val in result.items():
         summary[key] = {"mean": np.mean(val), "std": np.std(val)}
     return summary
+
 def evaluate_cv(model, x, y, cv):
     result = {"accuracy": [], "precision": [],"recall": [], "f1": []}
     for train_idx, val_idx in cv.split(x, y):
@@ -29,3 +31,6 @@ def evaluate_cv(model, x, y, cv):
 
 
     return result
+
+
+

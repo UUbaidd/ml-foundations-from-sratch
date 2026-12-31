@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Datasets
+data/
+*.csv
+
+# Trained models and artifacts
+artifacts/
+*.joblib
+*.pkl
+
+# MLflow
+mlruns/
+mlartifacts/
+mlflow.db
+mlflow.db-*
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+
+# macOS
+.DS_Store
+
+# Test coverage
+.coverage
+htmlcov/
+# Python packaging
+build/
+dist/
+*.egg-info/

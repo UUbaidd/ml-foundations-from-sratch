@@ -1,21 +1,12 @@
-# Credit Risk Prediction — ML Engineering Pipeline
+# Credit Risk Prediction
 
 ## Project Overview
 
-This project explores practical machine learning engineering concepts using the Home Credit Default Risk dataset to predict loan repayment difficulties.
+This project aims to predict the likelihood of customers experiencing loan repayment difficulties using the Home Credit Default Risk dataset.
 
-The primary objective is to develop a reproducible, modular and maintainable ML training workflow.
+The primary focus is developing practical machine learning engineering skills through a reproducible, modular and maintainable training workflow.
 
-## Key Concepts
-
-- Modular programming and separation of concerns
-- Configuration-driven training using YAML
-- Scikit-learn preprocessing pipelines
-- Stratified cross-validation and model comparison
-- Data leakage prevention
-- Automated testing and reproducibility
-- Model persistence using Joblib
-- CLI and Makefile automation
+The project covers preprocessing pipelines, cross-validation, model comparison, configuration-driven training, automated testing and model persistence.
 
 ## Dataset
 
@@ -32,17 +23,17 @@ The primary objective is to develop a reproducible, modular and maintainable ML 
 
 ## Exploratory Data Analysis
 
-Initial EDA covered missing values, duplicates, class imbalance, descriptive statistics and selected feature anomalies.
+Initial EDA included missing values, duplicate records, class distribution, descriptive statistics and selected feature anomalies.
 
-Extensive EDA, outlier treatment and advanced feature engineering were intentionally limited because the primary learning objective was to understand professional ML engineering workflows and build a reproducible training pipeline. These areas remain important for future model improvements.
+Comprehensive outlier treatment, advanced feature engineering and detailed feature analysis were intentionally limited to prioritise building a reproducible ML engineering workflow.
 
-## Preprocessing and Evaluation
+## Preprocessing
 
-- Numerical features — Median imputation and standardisation.
-- Categorical features — Most frequent imputation and one-hot encoding.
+- Numerical features: Median imputation and standardisation.
+- Categorical features: Most frequent imputation and one-hot encoding.
 - Stratified 80/20 train-test split.
 - Five-fold stratified cross-validation.
-- Preprocessing fitted independently within each training fold.
+- Preprocessing fitted within each training fold to prevent data leakage.
 
 ## Model Comparison
 
@@ -53,9 +44,16 @@ Extensive EDA, outlier treatment and advanced feature engineering were intention
 | Balanced Logistic Regression | 68.82% | 16.01% | 67.44% | 25.88% |
 | Balanced Logistic Regression (C=0.1) | 68.80% | 15.99% | 67.35% | 25.85% |
 
-Balanced Logistic Regression was selected as Model V1 based on its recall, F1 score and consistency across validation folds.
+Balanced Logistic Regression was selected as Model V1 because it achieved the highest mean recall and F1 score among the evaluated configurations.
 
-All reported results are cross-validation averages.
+### Selected Model Results
+
+| Metric | Mean | Standard Deviation |
+|---|---:|---:|
+| Accuracy | 0.6882 | 0.0029 |
+| Precision | 0.1601 | 0.0017 |
+| Recall | 0.6744 | 0.0073 |
+| F1 Score | 0.2588 | 0.0025 |
 
 ## Installation
 
@@ -69,22 +67,38 @@ Place the dataset in `data/raw/application_train.csv`.
 
 ## Training and Testing
 
-Training configuration is managed through `configs/base.yaml`.
+Training parameters are managed through `configs/base.yaml`.
 
 ```bash
 make train
 make test
 ```
 
-The trained pipeline is saved in `artifacts/model_v1.joblib`.
+The trained preprocessing and classification pipeline is saved in:
 
-Automated tests cover metric correctness, cross-validation structure, fold separation and deterministic training.
+```text
+artifacts/model_v1.joblib
+```
+
+## Testing
+
+Automated tests cover:
+
+- Classification metric correctness
+- Cross-validation output structure
+- Training and validation fold separation
+- Deterministic training
 
 ## Limitations
 
-- Significant class imbalance and low precision.
+- Significant class imbalance.
+- Low precision and high false-positive rate.
 - Limited feature engineering and outlier investigation.
 - Uncalibrated prediction probabilities.
 - Final held-out test evaluation pending.
 
-This project serves as an educational ML engineering baseline. Further validation is required before real-world deployment.
+The current model is an educational baseline and requires further validation before real-world deployment.
+
+## Technology Stack
+
+Python, NumPy, Pandas, Scikit-learn, Pytest, YAML, Joblib and Make.
